@@ -10,15 +10,6 @@ I'm interested in building **interactive and controllable generative systems**. 
 - ⚡ **Real-time Video Generation & Digital Humans** — Enabling low-latency, streaming video synthesis and natural human interaction.
 - 💻 **Code2Video & Agentic Generation** — Leveraging coding agents for structured planning and diffusion models for photorealistic rendering, bridging programmable control and visual creativity.
 
-### Selected projects
-
-| Project | What it does | Venue |
-| :--- | :--- | :--- |
-| **[EasyControl](https://github.com/Xiaojiu-z/EasyControl)** | Adds flexible visual controls to diffusion transformers | ICCV 2025 |
-| **[Stable-Makeup](https://github.com/Xiaojiu-z/Stable-Makeup)** | Transfers makeup from a reference photo to a portrait | SIGGRAPH 2025 |
-| **[Stable-Hair](https://github.com/Xiaojiu-z/Stable-Hair)** | Transfers hairstyles between real-world portraits | AAAI 2025 |
-| **[SSR-Encoder](https://github.com/Xiaojiu-z/SSR_Encoder)** | Generates images of a selected subject from a reference image | CVPR 2024 |
-
 <div align="center">
 
 ![Stats](./profile/stats.svg)
