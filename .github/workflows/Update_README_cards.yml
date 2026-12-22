@@ -14,13 +14,43 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Generate stats card
-        uses: Pranesh-2005/github-readme-stats-fast-action@v1
-        with:
-          card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true
-          path: profile/stats.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Count stars on original public repositories
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+
+          owner = os.environ['GITHUB_REPOSITORY_OWNER']
+          endpoint = f'users/{owner}/repos?type=owner&per_page=100'
+          pages = json.loads(subprocess.check_output(['gh', 'api', '--paginate', '--slurp', endpoint]))
+          repos = {r['id']: r for page in pages for r in page
+                   if not r['fork'] and not r['private'] and r['owner']['login'].lower() == owner.lower()}
+          if not repos:
+              raise RuntimeError('No public repositories returned')
+          stars = sum(r['stargazers_count'] for r in repos.values())
+          forks = sum(r['forks_count'] for r in repos.values())
+          print(f'{stars:,} stars, {forks:,} forks, {len(repos)} public source repositories')
+          card = f'''<svg xmlns="http://www.w3.org/2000/svg" width="540" height="104" viewBox="0 0 540 104" role="img">
+          <title>{stars:,} stars across {len(repos)} public repositories, excluding forks</title>
+          <rect x="1" y="1" width="538" height="102" rx="16" fill="#101a30" stroke="#334563"/>
+          <path d="M204 25v54 M368 25v54" stroke="#334563"/>
+          <g font-family="Arial, sans-serif" text-anchor="middle">
+            <g fill="#f1f5ff" font-size="30" font-weight="bold">
+              <text x="102" y="50" fill="#ffd166">★ {stars:,}</text>
+              <text x="286" y="50">{forks:,}</text>
+              <text x="454" y="50">{len(repos)}</text>
+            </g>
+            <g fill="#baccec" font-size="14">
+              <text x="102" y="77">Total Stars</text>
+              <text x="286" y="77">Forks</text>
+              <text x="454" y="77">Source Repos</text>
+            </g>
+          </g>
+          </svg>'''
+          Path('profile/stats.svg').write_text(card + '\n', encoding='utf-8')
+          PY
 
       - name: Generate top languages card
         uses: Pranesh-2005/github-readme-stats-fast-action@v1
