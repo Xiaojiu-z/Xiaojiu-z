@@ -1,15 +1,17 @@
-
-    <svg width="576.5"  height="120" viewBox="0 0 576.5 120" fill="#fffefe" xmlns="http://www.w3.org/2000/svg">
-    <style>
-    .text { font: 600 16px 'Segoe UI', Ubuntu, Sans-Serif; fill: #2f80ed }
-    .small { font: 600 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: #434d58 }
-    .gray { fill: #858585 }
-    </style>
-    <rect x="0.5" y="0.5" width="575.5" height="99%" rx="4.5" fill="#fffefe" stroke="#e4e2e2"/>
-    <text x="25" y="45" class="text">Something went wrong! file an issue at https://tiny.one/readme-stats</text>
-    <text data-testid="message" x="25" y="55" class="text small">
-      <tspan x="25" dy="18">Resource not accessible by integration</tspan>
-      <tspan x="25" dy="18" class="gray">OK</tspan>
-    </text>
-    </svg>
-  
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="104" viewBox="0 0 540 104" role="img">
+<title>2,641 stars across 5 public repositories, excluding forks</title>
+<rect x="1" y="1" width="538" height="102" rx="16" fill="#101a30" stroke="#334563"/>
+<path d="M204 25v54 M368 25v54" stroke="#334563"/>
+<g font-family="Arial, sans-serif" text-anchor="middle">
+  <g fill="#f1f5ff" font-size="30" font-weight="bold">
+    <text x="102" y="50" fill="#ffd166">★ 2,641</text>
+    <text x="286" y="50">225</text>
+    <text x="454" y="50">5</text>
+  </g>
+  <g fill="#baccec" font-size="14">
+    <text x="102" y="77">Total Stars</text>
+    <text x="286" y="77">Forks</text>
+    <text x="454" y="77">Source Repos</text>
+  </g>
+</g>
+</svg>
