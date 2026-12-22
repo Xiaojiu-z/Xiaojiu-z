@@ -12,6 +12,6 @@ I'm interested in building **interactive and controllable generative systems**. 
 
 <div align="center">
 
-![Stats](./profile/stats.svg)
+![Stats](https://raw.githubusercontent.com/Xiaojiu-z/Xiaojiu-z/refs/heads/main/profile/stats.svg)
 
 </div>
